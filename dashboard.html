@@ -31,6 +31,32 @@ th{background:#4a00e0;color:white}
 <tr><td>Aman</td><td>102</td><td>5000</td><td>Pending</td></tr>
 <tr><td>Priya</td><td>103</td><td>5000</td><td>Paid</td></tr>
 </table>
+<!-- Add Tenant Form -->
+<div style="background:white; padding:20px; border-radius:10px; margin-top:20px;">
+  <h3>➕ Naya Tenant Add Karo</h3>
+  <input id="tName" placeholder="Tenant ka Naam" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="tFlat" placeholder="Flat No. - jaise D-404" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="tRent" type="number" placeholder="Rent - jaise 5000" style="width:100%; padding:10px; margin:5px 0;">
+  <select id="tStatus" style="width:100%; padding:10px; margin:5px 0;">
+    <option value="Paid">Paid</option>
+    <option value="Pending">Pending</option>
+  </select>
+  <button id="saveBtn" style="width:100%; padding:12px; background:#4f46e5; color:white; border:none; border-radius:8px; cursor:pointer;">Tenant Add Karo</button>
+</div>
+
+<script>
+document.getElementById("saveBtn").onclick = function(){
+  let name = document.getElementById("tName").value;
+  let flat = document.getElementById("tFlat").value;
+  let rent = document.getElementById("tRent").value;
+  let status = document.getElementById("tStatus").value;
+  if(!name || !flat || !rent){ alert("Naam, Flat, Rent bharo"); return; }
+  alert("Ho gaya! " + name + " Add ho gaya");
+  document.getElementById("tName").value = "";
+  document.getElementById("tFlat").value = "";
+  document.getElementById("tRent").value = "";
+}
+</script>
 
 </body>
 </html>
