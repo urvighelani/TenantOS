@@ -1,10 +1,24 @@
-import { useState } from "react";
+import { useTenant } from "./TenantContext.jsx";
+import { useState, useEffect } from "react";
 
 function Dashboard() {
-  const [tenants, setTenants] = useState([
-    { id: 1, name: "Rahul", phone: "9876543210", room: "101", rent: "8000" },
-    { id: 2, name: "Priya", phone: "9123456780", room: "102", rent: "7500" },
-  ]);
+  const { tenant } = useTenant();
+  const [tenants, setTenants] = useState([]);
+
+useEffect(() => {
+  fetch("http://localhost:5000/api/tenants")
+    .then((res) => res.json())
+    .then((data) => {
+      const fixedData = data.map((t, i) => ({
+        id: i + 1,
+        name: t.name,
+        phone: "9876543210",
+        room: t.flat,
+        rent: t.rent,
+      }));
+      setTenants(fixedData);
+    });
+}, []);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
