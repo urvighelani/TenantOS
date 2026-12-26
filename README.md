@@ -1,2 +1,3 @@
-#TenantOS Project Started
-Login and Signup Page Completed 
+- week - 3
+- Frontend and Backend connection work in progress
+- Tenant Save issue - Backend server check pending
