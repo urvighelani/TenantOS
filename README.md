@@ -1,3 +1,1 @@
-- week - 3
-- Frontend and Backend connection work in progress
-- Tenant Save issue - Backend server check pending
+Fix Add Tenant save issue and connect frontend with backend
